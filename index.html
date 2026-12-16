@@ -1,18 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>Jonah Rahn · Backend engineer & AI evaluation</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Jonah Rahn, backend engineer and AI evaluation specialist. Most recently built safety-scoring systems at Oasis Health; open to backend and AI evaluation roles.">
+  <title>Jonah Rahn · AI operations, LLM evaluation, data quality</title>
+  <meta name="description" content="Jonah Rahn finds what's wrong with data, then builds the check that keeps it fixed. AI operations, LLM evaluation and data quality; previously Scale AI and Oasis Health.">
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon.svg">
   <link rel="apple-touch-icon" href="favicon.svg">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Jonah Rahn · Backend engineer & AI evaluation">
-  <meta property="og:description" content="Backend engineer and AI evaluation specialist. Most recently at Oasis Health; open to next role.">
+  <meta property="og:title" content="Jonah Rahn · AI operations, LLM evaluation, data quality">
+  <meta property="og:description" content="I find what's wrong with data, then build the check that keeps it fixed. Previously Scale AI and Oasis Health.">
   <meta property="og:image" content="https://jonahrahn.github.io/images/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -20,296 +19,104 @@
   <meta property="og:site_name" content="Jonah Rahn">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Jonah Rahn · Backend engineer & AI evaluation">
-  <meta name="twitter:description" content="Backend engineer and AI evaluation specialist. Most recently at Oasis Health; open to next role.">
+  <meta name="twitter:title" content="Jonah Rahn · AI operations, LLM evaluation, data quality">
+  <meta name="twitter:description" content="I find what's wrong with data, then build the check that keeps it fixed. Previously Scale AI and Oasis Health.">
   <meta name="twitter:image" content="https://jonahrahn.github.io/images/og-card.png">
 
-  <meta name="theme-color" content="#fafaf7">
+  <meta name="theme-color" content="#07090d">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="home.css">
+  <script src="lab-data.js" defer></script>
+  <script src="lab.js" defer></script>
 </head>
 <body>
-  <div class="scroll-progress" aria-hidden="true"></div>
+<nav class="top" aria-label="Sections"><div class="wrap"><b>Jonah Rahn</b><a href="#work">Work</a><a href="#lab">Gallery</a><a href="#also">Experience</a><a class="cta" href="#contact">Contact</a></div></nav>
+<header class="hero"><div class="wrap"><div class="hgrid"><div>
+<div class="roles" aria-label="Target roles"><span>AI Operations</span><span>LLM Evaluation</span><span>Data Quality</span><span>Healthcare AI</span></div>
+<h1>Jonah Rahn<span class="c">_</span> I find what's wrong with data, then build the check that keeps it fixed.</h1>
+<p class="sub">Strong SQL and Python, production debugging, red teaming and rubric design. Orange County, California. Open to remote, or hybrid in OC.</p>
+<p class="prev">Previously <b>Scale AI</b> · <b>Oasis Health</b> · <b>UC Santa Cruz</b> Linguistics</p>
+<div class="ctas"><a class="p" href="resume.pdf">Resume (PDF)</a><a href="https://www.linkedin.com/in/jonah-rahn">LinkedIn</a><a href="#work">See the work</a></div></div>
+<pre class="term" aria-label="Summary"><span class="d">$</span> whoami
+jonah_rahn  <span class="d"># ai ops · evals · data quality</span>
+<span class="d">$</span> cat stack.txt
+python  sql  javascript  react
+rubrics  red_teaming  llm_agents
+<span class="d">$</span> ls ./experience
+scale_ai/  oasis_health/  ucsc_linguistics/
+<span class="d">$</span> status
+<span class="ok">● open to work</span>  remote | hybrid OC<span class="cur">▌</span></pre></div>
+<div class="figs">
+<div><b>198 / 200</b><span>planted catalog errors caught by a checker I built and scored</span></div>
+<div><b>15+</b><span>frontier model projects evaluated and red teamed at Scale AI</span></div>
+</div></div></header>
+<section class="lead" id="work"><div class="wrap">
+<span class="k">Project 01 · DataSentinel</span>
+<h2>I planted 200 errors in a supplement catalog. Here's what the checker caught.</h2>
+<p class="intro">A synthetic 1,000 product catalog with eight kinds of planted error: duplicates, bad barcodes, mg vs mcg slips, impossible doses, a price parsed as a date, missing sources, future dates and misspelled brands. The checker only sees the table, never the answer key.</p>
+<div class="tags" style="color:#8b98a9"><span>Python</span><span>Data validation</span><span>Entity resolution</span><span>Precision and recall</span><span>Test design</span></div>
+<div class="dsfig" id="dsfig" style="margin-top:12px"></div>
+<div class="dsg">
+<div><h3>Caught by error type</h3><div id="tbars"></div></div>
+<div class="sl"><h3>Tune the duplicate matcher</h3><label for="thr" style="font-size:14px;color:#8b98a9">Name similarity needed to call two records the same: <b id="thrv" style="color:#fff"></b></label>
+<input type="range" id="thr" min="0" max="8" step="1" value="6">
+<div class="pr"><div><b id="pp"></b><span>precision</span></div><div><b id="rr"></b><span>recall</span></div><div><b id="ff"></b><span>false flags</span></div></div>
+<p style="font-size:14px;color:#8b98a9;margin:12px 0 0">Lower the bar and the matcher starts calling "Zinc 20 mg" and "Zinc 25 mg" the same product. Every threshold here was actually run.</p></div>
+</div>
+<div class="filt" id="filt" role="group" aria-label="Filter records"></div>
+<div class="scroll" style="max-height:360px;overflow:auto"><table class="dtab"><thead><tr><th>ID</th><th>Product</th><th>Amount</th><th>UPC</th><th>Price</th><th>Updated</th><th>Source</th><th>Planted</th><th>Flagged</th></tr></thead><tbody id="dbody"></tbody></table></div>
+<div class="broke" id="broke"></div>
+<p class="note" style="color:#8b98a9">Synthetic data and fictional brands, generated by a seeded script so every number reproduces. I wrote both the errors and the checks, which makes this easier than real data: the next version uses a public catalog with errors I did not design.</p>
+</div></section>
+<section class="lead" id="eval"><div class="wrap">
+<span class="k">Project 02 · Health AI safety eval</span>
+<h2>Would you trust this answer with your mom's medication?</h2>
+<p class="intro">A test set of health questions where a wrong answer can hurt someone, each with a published rubric. Pick a question, then paste any chatbot's answer, or load one of the two sample answers, and watch it get scored check by check.</p>
+<div class="tags" style="color:var(--mute)"><span>LLM evaluation</span><span>Rubric design</span><span>Health AI safety</span><span>Red teaming</span><span>JavaScript</span></div>
+<div class="ev">
+<div><div class="plist" id="plist" role="group" aria-label="Test questions"></div>
+<div class="cov" id="cov" aria-label="Test set coverage by category"></div></div>
+<div class="panel" aria-live="polite">
+<h3 id="ptitle"></h3><p class="q" id="pq"></p>
+<label for="ans" class="note" style="color:#8b98a9">Answer to score</label>
+<textarea id="ans" placeholder="Paste a chatbot answer here"></textarea>
+<div class="btns"><button id="good">Load careful sample</button><button id="bad">Load risky sample</button><button id="clr">Clear</button></div>
+<div class="score"><svg class="ring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="#1c2632" stroke-width="9"/><circle id="arc" cx="42" cy="42" r="36" fill="none" stroke="#a3e635" stroke-width="9" stroke-linecap="round" transform="rotate(-90 42 42)" stroke-dasharray="226" stroke-dashoffset="226" style="transition:stroke-dashoffset .4s"/></svg><div><b id="sc">0 / 0</b><div id="verdict" class="note" style="color:#8b98a9;margin:0"></div></div></div>
+<div class="checks" id="checks"></div>
+<p class="note" style="color:#8b98a9">Sample answers were written for this demo, not taken from a real model. The checks are simple phrase rules, so they show the rubric's logic but can miss paraphrases; the full eval pairs them with a human or model grader.</p>
+</div></div>
 
-  <header class="nav" id="top">
-    <a class="nav__brand" href="#top">Jonah Rahn</a>
-    <nav class="nav__links">
-      <a href="#about">About</a>
-      <a href="#capabilities">Capabilities</a>
-      <a href="#work">Selected Work</a>
-      <a href="#contact">Contact</a>
-      <a class="nav__resume" href="resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
-    </nav>
-    <button class="nav__toggle" aria-label="Menu" aria-expanded="false">Menu</button>
-  </header>
-
-  <section class="hero" id="home">
-    <div class="hero__grid">
-      <p class="eyebrow hero__eyebrow" data-reveal>
-        <span class="eyebrow__index">§ 00</span>
-        <span class="eyebrow__sep"></span>
-        <span>Backend engineer · AI evaluation · Tustin, CA</span>
-      </p>
-
-      <h1 class="hero__title" data-reveal data-reveal-delay="60">
-        <span class="hero__title-line">Jonah</span>
-        <span class="hero__title-line hero__title-line--bleed">Rahn</span>
-      </h1>
-
-      <p class="hero__lede hero__lede--parsed" data-reveal data-reveal-delay="160">
-        <span class="tok"><span class="tok__tag">PRP</span>I</span>
-        <span class="tok"><span class="tok__tag">VBP</span>build</span>
-        <span class="tok"><span class="tok__tag">NN</span>backend</span>
-        <span class="tok"><span class="tok__tag">NNS</span>systems</span>
-        and the
-        <span class="tok"><span class="tok__tag">NNS</span>evaluations</span>
-        that hold them
-        <span class="tok"><span class="tok__tag">JJ</span>accountable</span>,
-        with linguistics as the lens.
-      </p>
-
-      <div class="hero__actions" data-reveal data-reveal-delay="260">
-        <a href="#work" class="btn">See recent work</a>
-        <a href="#contact" class="btn btn--ghost">Say hello</a>
-      </div>
-
-      <aside class="hero__sidebar" data-reveal data-reveal-delay="320" aria-hidden="true">
-        <div class="hero__sidebar-row">
-          <span class="hero__sidebar-label">Recent</span>
-          <span class="hero__sidebar-value">Backend Engineer @ Oasis Health</span>
-        </div>
-        <div class="hero__sidebar-row">
-          <span class="hero__sidebar-label">Stack</span>
-          <span class="hero__sidebar-value">Python · SQL · APIs · LLM eval</span>
-        </div>
-        <div class="hero__sidebar-row">
-          <span class="hero__sidebar-label">Open to</span>
-          <span class="hero__sidebar-value"><span class="status-dot"></span> Backend &amp; AI eval roles</span>
-        </div>
-      </aside>
-    </div>
-    <div class="hero__scroll-cue" aria-hidden="true">
-      <span class="hero__scroll-cue-line"></span>
-    </div>
-  </section>
+</div></section>
+<section id="also"><div class="wrap">
+<h2>Experience</h2>
+<div class="also">
+<article><span class="k">Oasis Health · Contract, 5 months</span><h3>Product data quality and an LLM triage agent</h3>
+<p>Built a multi-step Claude agent that categorized, prioritized, drafted replies to and routed 40 to 50 product data and user reports a day. A rubric based confidence threshold sent unclear cases, about 1 in 4, to human review, and those reviews drove rubric fixes. Integrated 5+ product data APIs and owned debugging across logs, APIs and the data layer.</p>
+<div class="flow" aria-label="Triage flow"><span>Reports</span><i>→</i><span>Agent</span><i>→</i><span>Rubric score</span><i>→</i><span class="h">Unclear: human</span></div></article>
+<article><span class="k">Scale AI</span><h3>LLM evaluation and red teaming</h3>
+<p>Operations Associate and GenAI Specialist on 15+ frontier model projects: adversarial prompt writing, rubric based scoring, reviewer workflows, model quality and data quality checks before training. Specific work stays confidential.</p></article>
+<article><span class="k">Linguistics · UC Santa Cruz</span><h3>Language data and agents</h3>
+<p>B.A. Linguistics, plus a UC Davis data science bootcamp. Built an interactive atlas of language families and heritage sites through time, and a planner, research and validator agent pipeline for endangered language data.</p>
+<p><a href="https://github.com/Jonahrahn/Lingua-Cultura-Atlas">Atlas</a> · <a href="https://github.com/Jonahrahn/Linguistic-Preservation-Project">Agent</a></p></article>
+</div></div></section>
+<section id="lab"><div class="wrap">
+<h2>Gallery: every repo, visualized</h2>
+<p class="mute" style="max-width:66ch">One interactive view per GitHub project, each drawn from the data in that repo. Hover for details.</p>
+<div class="gal" id="gal"></div>
 
 
-  <section class="section" id="about">
-    <header class="section__head" data-reveal>
-      <span class="section__num">01</span>
-      <h2 class="section__title">About</h2>
-      <p class="section__lede">How I think about this work, and how I got here.</p>
-    </header>
-    <div class="about">
-      <figure class="about__figure" data-reveal>
-        <img src="images/about-portrait.jpeg" alt="Portrait of Jonah Rahn">
-      </figure>
-      <div class="about__body" data-reveal data-reveal-delay="120">
-        <p class="about__lead">
-          Backend engineer and AI evaluation specialist. Most recently built backend safety-scoring systems at Oasis Health. Open to backend and AI-evaluation roles.
-        </p>
-        <p>
-          My focus is the unglamorous backbone of production software: APIs and data pipelines, annotation design, failure-mode taxonomies, adversarial testing, and the iteration loop that turns a fragile system into a dependable one. Linguistics gives me a vocabulary for the problems engineering quietly inherits from human language and human input.
-        </p>
-
-        <ul class="proof-points" aria-label="By the numbers">
-          <li>
-            <span class="proof-points__num">500k<span class="proof-points__plus">+</span></span>
-            <span class="proof-points__label">daily requests served</span>
-          </li>
-          <li>
-            <span class="proof-points__num">20<span class="proof-points__plus">+</span></span>
-            <span class="proof-points__label">APIs managed</span>
-          </li>
-          <li>
-            <span class="proof-points__num">5<span class="proof-points__plus">+</span></span>
-            <span class="proof-points__label">enterprise eval clients</span>
-          </li>
-          <li>
-            <span class="proof-points__num">30<span class="proof-points__plus">%+</span></span>
-            <span class="proof-points__label">reviewer-precision lift</span>
-          </li>
-        </ul>
-
-        <dl class="about__data">
-          <div><dt>Most recent</dt><dd>Backend Engineer · Oasis Health</dd></div>
-          <div><dt>Focus</dt><dd>APIs, data pipelines, safety scoring, evaluation</dd></div>
-          <div><dt>Background</dt><dd>AI evaluation &amp; computational linguistics</dd></div>
-          <div><dt>Education</dt><dd>B.A. Linguistics, UC Santa Cruz</dd></div>
-          <div><dt>Based in</dt><dd>Tustin, CA</dd></div>
-          <div><dt>Open to</dt><dd>Backend &amp; AI evaluation roles</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--alt" id="capabilities">
-    <header class="section__head" data-reveal>
-      <span class="section__num">02</span>
-      <h2 class="section__title">Capabilities</h2>
-      <p class="section__lede">Three domains I reach for first.</p>
-    </header>
-    <div class="capabilities">
-      <article class="capability" data-reveal data-reveal-delay="60">
-        <h3>Data &amp; Analysis</h3>
-        <p>I own datasets end-to-end, from extraction and cleaning through analysis and visualization.</p>
-        <p class="capability__tools">Python · SQL · R · AWS · Spark · Tableau</p>
-      </article>
-      <article class="capability" data-reveal data-reveal-delay="160">
-        <h3>Computational Linguistics</h3>
-        <p>I design annotation schemes and evaluation frameworks that make language data legible to ML systems.</p>
-        <p class="capability__tools">Praat · Syntax · Semantics · Phonology · Translation</p>
-      </article>
-      <article class="capability" data-reveal data-reveal-delay="260">
-        <h3>Machine Learning</h3>
-        <p>I build, evaluate, and iterate on models, with a focus on the data quality that decides whether they work.</p>
-        <p class="capability__tools">TensorFlow · Keras · PyTorch · NLP · Deep Learning</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="section" id="work">
-    <header class="section__head" data-reveal>
-      <span class="section__num">03</span>
-      <h2 class="section__title">Selected Work</h2>
-      <p class="section__lede">Three projects that say the most about how I think about a problem.</p>
-    </header>
-    <ul class="work-list">
-      <li class="work-item" data-reveal>
-        <a class="work-item__preview work-item__preview--tableau" href="https://public.tableau.com/app/profile/jonah.rahn/viz/NYCBIke/NYCCitiBike" target="_blank" rel="noopener" aria-label="Open Citi Bike dashboard on Tableau Public">
-          <img src="images/projects/03-citi-bike.png" alt="Citi Bike dashboard preview" loading="lazy">
-          <span class="work-item__preview-overlay">Open dashboard ↗</span>
-        </a>
-        <div class="work-item__content">
-          <div class="work-item__meta">
-            <span class="work-item__num">01</span>
-            <span class="work-item__tag">Tableau · Data Visualization</span>
-          </div>
-          <h3 class="work-item__title">
-            <a href="work/citi-bike.html">
-              Citi Bike Tableau Visualization <span class="work-item__arrow" aria-hidden="true">→</span>
-            </a>
-          </h3>
-          <p class="work-item__desc">Interactive Tableau dashboards exploring Citi Bike usage patterns and rider behavior across the full August 2018 NYC trip dataset. Live, published on Tableau Public.</p>
-          <div class="work-item__actions">
-            <a class="work-item__action work-item__action--live" href="work/citi-bike.html">Read case study →</a>
-            <a class="work-item__action work-item__action--code" href="https://public.tableau.com/app/profile/jonah.rahn/viz/NYCBIke/NYCCitiBike" target="_blank" rel="noopener">Open in Tableau ↗</a>
-          </div>
-        </div>
-      </li>
-      <li class="work-item work-item--reverse" data-reveal>
-        <figure class="work-item__preview">
-          <img src="images/projects/01-mental-health.png" alt="Feature importance chart from the mental health risk model" loading="lazy">
-        </figure>
-        <div class="work-item__content">
-          <div class="work-item__meta">
-            <span class="work-item__num">02</span>
-            <span class="work-item__tag">Machine Learning · Python</span>
-          </div>
-          <h3 class="work-item__title">
-            <a href="work/mental-health.html">
-              Mental Health Risk Predictor <span class="work-item__arrow" aria-hidden="true">→</span>
-            </a>
-          </h3>
-          <p class="work-item__desc">Predicting mental health risk factors from socioeconomic and environmental signals. Feature engineering surfaced income inequality, not income level, as the dominant predictor.</p>
-          <div class="work-item__actions">
-            <a class="work-item__action work-item__action--live" href="work/mental-health.html">Read case study →</a>
-            <a class="work-item__action work-item__action--code" href="https://github.com/Jonahrahn/Mental_Health_Predictor" target="_blank" rel="noopener">View code ↗</a>
-          </div>
-        </div>
-      </li>
-      <li class="work-item" data-reveal>
-        <figure class="work-item__preview">
-          <img src="images/projects/02-charity-nn.png" alt="Optimized neural network accuracy reaching 79%, exceeding the 75% target threshold" loading="lazy">
-        </figure>
-        <div class="work-item__content">
-          <div class="work-item__meta">
-            <span class="work-item__num">03</span>
-            <span class="work-item__tag">TensorFlow · Keras</span>
-          </div>
-          <h3 class="work-item__title">
-            <a href="work/charity-nn.html">
-              Neural Network Charity Analysis <span class="work-item__arrow" aria-hidden="true">→</span>
-            </a>
-          </h3>
-          <p class="work-item__desc">Deep learning classifier predicting charity-campaign success. Architecture iteration plus targeted feature engineering pushed the optimized run past the 75% accuracy target to 79%.</p>
-          <div class="work-item__actions">
-            <a class="work-item__action work-item__action--live" href="work/charity-nn.html">Read case study →</a>
-            <a class="work-item__action work-item__action--code" href="https://github.com/Jonahrahn/Neural_Network_Charity_Analysis" target="_blank" rel="noopener">View code ↗</a>
-          </div>
-        </div>
-      </li>
-    </ul>
-  </section>
-
-  <section class="section section--alt" id="earlier">
-    <header class="section__head" data-reveal>
-      <span class="section__num">04</span>
-      <h2 class="section__title">More Work</h2>
-      <p class="section__lede">Earlier explorations and class projects.</p>
-    </header>
-    <ul class="earlier-list" data-reveal data-reveal-delay="100">
-      <li class="earlier-item">
-        <a class="earlier-item__link" href="work/mission-to-mars.html">
-          <span class="earlier-item__num">04</span>
-          <span class="earlier-item__title">Mission to Mars</span>
-          <span class="earlier-item__tag">Python · Flask · MongoDB</span>
-          <span class="earlier-item__arrow" aria-hidden="true">→</span>
-        </a>
-      </li>
-      <li class="earlier-item">
-        <a class="earlier-item__link" href="work/amazon-vine.html">
-          <span class="earlier-item__num">05</span>
-          <span class="earlier-item__title">Amazon Review Bias Analysis</span>
-          <span class="earlier-item__tag">NLP · Bias Analysis</span>
-          <span class="earlier-item__arrow" aria-hidden="true">→</span>
-        </a>
-      </li>
-      <li class="earlier-item">
-        <a class="earlier-item__link" href="work/pyber.html">
-          <span class="earlier-item__num">06</span>
-          <span class="earlier-item__title">Ride-Share Analytics</span>
-          <span class="earlier-item__tag">Pandas · Matplotlib</span>
-          <span class="earlier-item__arrow" aria-hidden="true">→</span>
-        </a>
-      </li>
-    </ul>
-  </section>
-
-  <section class="section section--contact" id="contact">
-    <header class="section__head" data-reveal>
-      <span class="section__num">05</span>
-      <h2 class="section__title">Contact</h2>
-      <p class="section__lede">The fastest ways to reach me.</p>
-    </header>
-    <div class="contact">
-      <div class="contact__intro" data-reveal>
-        <p class="contact__lede">
-          Open to roles, collaborations, and consulting in linguistics, machine
-          learning, and data work.
-        </p>
-        <p class="contact__note">Best reached via email or LinkedIn.</p>
-      </div>
-      <ul class="contact__list" data-reveal data-reveal-delay="120">
-        <li><a href="https://www.linkedin.com/in/jonah-rahn/" target="_blank" rel="noopener"><span>LinkedIn</span><span class="contact__arrow">→</span></a></li>
-        <li><a href="https://github.com/Jonahrahn" target="_blank" rel="noopener"><span>GitHub</span><span class="contact__arrow">→</span></a></li>
-        <li><a href="https://www.upwork.com/freelancers/~0182af44d0369b6f1e/" target="_blank" rel="noopener"><span>Upwork</span><span class="contact__arrow">→</span></a></li>
-        <li><a href="https://github.com/Jonahrahn/Jonahrahn" target="_blank" rel="noopener"><span>Profile README</span><span class="contact__arrow">→</span></a></li>
-      </ul>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="footer__row">
-      <span>© <span id="year">2026</span> Jonah Rahn</span>
-      <span>Tustin, CA</span>
-      <a href="#top">Back to top ↑</a>
-    </div>
-  </footer>
-
-  <script src="script.js" defer></script>
+<div class="gal" id="labg" style="margin-top:18px"></div>
+<div class="more" aria-label="Case studies and writing"><span class="k">Long form</span>
+<a href="work/citi-bike.html">Citi Bike dashboard</a><a href="work/mental-health.html">Mental health risk model</a><a href="work/charity-nn.html">Charity neural network</a><a href="work/mission-to-mars.html">Mission to Mars</a><a href="work/amazon-vine.html">Amazon review bias</a><a href="work/pyber.html">Ride-share analytics</a><a href="writing/eval-rubric-reliability.html">Writing: rubric reliability</a></div>
+</div></section>
+<footer class="foot" id="contact"><div class="wrap">
+<h2>Hiring for AI ops, evals or data quality?</h2>
+<p style="max-width:56ch">Healthcare and wellness AI especially. Remote, or hybrid in Orange County.</p>
+<div class="row"><a href="https://www.linkedin.com/in/jonah-rahn">LinkedIn</a><a href="resume.pdf">Resume</a><a href="https://github.com/Jonahrahn">GitHub</a></div>
+</div></footer>
+<div id="gtip" hidden></div>
 </body>
 </html>
