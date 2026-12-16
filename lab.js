@@ -1,4 +1,4 @@
-// Home page: DataSentinel, health eval, audit clocks and the repo gallery.
+// Home page: DataSentinel, health eval and the repo gallery.
 // Reads globals from lab-data.js, which loads first.
 const SCH=[{"name": "Wilson", "type": "Charter", "size": 2283, "per": 578, "passing": 90.6}, {"name": "Holden", "type": "Charter", "size": 427, "per": 581, "passing": 89.2}, {"name": "Cabrera", "type": "Charter", "size": 1858, "per": 582, "passing": 91.3}, {"name": "Wright", "type": "Charter", "size": 1800, "per": 583, "passing": 90.3}, {"name": "Shelton", "type": "Charter", "size": 1761, "per": 600, "passing": 89.9}, {"name": "Pena", "type": "Charter", "size": 962, "per": 609, "passing": 90.5}, {"name": "Griffin", "type": "Charter", "size": 1468, "per": 625, "passing": 90.6}, {"name": "Bailey", "type": "District", "size": 4976, "per": 628, "passing": 54.6}, {"name": "Rodriguez", "type": "District", "size": 3999, "per": 637, "passing": 53.0}, {"name": "Thomas", "type": "Charter", "size": 1635, "per": 638, "passing": 90.9}, {"name": "Figueroa", "type": "District", "size": 2949, "per": 639, "passing": 53.2}, {"name": "Ford", "type": "District", "size": 2739, "per": 644, "passing": 54.3}, {"name": "Johnson", "type": "District", "size": 4761, "per": 650, "passing": 53.5}, {"name": "Hernandez", "type": "District", "size": 4635, "per": 652, "passing": 53.5}, {"name": "Huang", "type": "District", "size": 2917, "per": 655, "passing": 53.5}];
 {
@@ -6,19 +6,6 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0)/4294967295};
 function fit(cv){const r=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;cv.width=w*r;cv.height=h*r;const x=cv.getContext('2d');x.setTransform(r,0,0,r,0,0);return [x,w,h]}
-
-/* Wrong dates */
-const W=AMB.w,yrs=d=>+new Date(d);
-document.getElementById('clocks').innerHTML=W.map((p,i)=>{const gap=(yrs(p[1])-yrs(p[2]))/31557600000,a1=0,a0=-Math.min(gap,4)/4*360,rad=x=>(x-90)*Math.PI/180,
- P=(a,r)=>[(32+Math.cos(rad(a))*r).toFixed(1),(32+Math.sin(rad(a))*r).toFixed(1)],[sx,sy]=P(a0,26),large=-a0>180?1:0;
- return `<button class="clk" data-i="${i}" aria-pressed="false" aria-label="${esc(p[0])}, ${gap.toFixed(1)} years stale"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#0e141b" stroke="#22d3ee" stroke-width="2"/><path d="M32 32L${sx} ${sy}A26 26 0 ${large} 1 32 6Z" fill="#fb7185" opacity=".35"/><line x1="32" y1="32" x2="${P(a0,22).join('" y2="')}" stroke="#8b98a9" stroke-width="2.5" stroke-linecap="round"/><line x1="32" y1="32" x2="32" y2="7" stroke="#fb7185" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="32" r="2.5" fill="#e6edf3"/></svg></button>`}).join('');
-const info=document.getElementById('clkinfo');
-function pick(i){const p=W[i],gap=((yrs(p[1])-yrs(p[2]))/31557600000).toFixed(1);document.querySelectorAll('.clk').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
- info.innerHTML=`<b class="t">${esc(p[0])}</b><p>${esc(p[4])}</p><p>Stamped <b>Updated ${esc(p[1])}</b> above <b>Closed ${esc(p[2])}</b>. ${gap} years apart.</p><p><a href="${esc(p[3])}">Program page</a></p>`}
-document.getElementById('clocks').addEventListener('click',e=>{const b=e.target.closest('.clk');if(b)pick(+b.dataset.i)});
-pick(W.reduce((m,p,i)=>yrs(p[2])<yrs(W[m][2])?i:m,0));
-const S=AMB.s.filter(x=>x>0),cnt={};S.forEach(x=>cnt[x]=(cnt[x]||0)+1);const ks=Object.keys(cnt).map(Number).sort((a,b)=>a-b),mx=Math.max(...Object.values(cnt));
-document.getElementById('hist').innerHTML=ks.map(k=>`<div class="${k<12?'lo':''}" style="height:${cnt[k]/mx*100}%" title="${cnt[k]} programs scored ${k}"><span>${k}</span></div>`).join('');
 
 /* Exhibits */
 const EQ=DATA.eq.slice().sort((a,b)=>a[4]-b[4]);
