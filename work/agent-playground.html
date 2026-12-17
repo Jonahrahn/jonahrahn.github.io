@@ -92,7 +92,7 @@ const TPL={
 return[[u,c,r,a,b,v,m,f,j,h,o],[[u,c],[c,r],[r,a],[r,b],[v,a],[m,b],[a,f],[b,f],[f,j],[j,o],[j,h],[h,o]]]},
 'Single agent':()=>{const u=mk('user',150,280),a=mk('agent',500,280),o=mk('response',850,280);return[[u,a,o],[[u,a],[a,o]]]},
 'RAG chatbot':()=>{const u=mk('user',75,280),c=mk('cache',230,280),v=mk('vector',390,280),a=mk('agent',550,280,'Answer agent'),j=mk('evaluator',710,280),o=mk('response',890,280);return[[u,c,v,a,j,o],[[u,c],[c,v],[v,a],[a,j],[j,o]]]},
-'Triage agent':()=>{const u=mk('user',85,280,'Incoming reports'),a=mk('agent',240,280,'Categorize'),t=mk('tool',395,280,'Product data APIs'),d=mk('agent',550,280,'Draft reply'),j=mk('evaluator',705,280,'Rubric score'),h=mk('human',705,450),o=mk('response',890,160,'Routed');
+'Triage agent':()=>{const u=mk('user',85,280,'Incoming reports'),a=mk('agent',240,280,'Categorize'),t=mk('tool',395,280,'Product data APIs'),d=mk('agent',550,280,'Draft reply',{err:.14}),j=mk('evaluator',705,280,'Rubric score',{catch:.9}),h=mk('human',705,450),o=mk('response',890,160,'Routed');
 return[[u,a,t,d,j,h,o],[[u,a],[a,t],[t,d],[d,j],[j,o],[j,h],[h,o]],45]},
 'High stakes':()=>{const u=mk('user',75,280),v=mk('vector',215,180),m=mk('memory',215,380),a=mk('agent',370,280,'Planner'),t=mk('tool',520,280,'Records API'),b=mk('agent',670,280,'Writer'),f=mk('verifier',820,200),h=mk('human',820,400),o=mk('response',925,80),k=mk('fallback',520,430,'Records cache');
 return[[u,v,m,a,t,k,b,f,h,o],[[u,v],[u,m],[v,a],[m,a],[a,t],[t,b],[t,k],[k,b],[b,f],[f,o],[f,h],[h,o]]]}};
