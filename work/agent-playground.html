@@ -92,9 +92,11 @@ const TPL={
 return[[u,c,r,a,b,v,m,f,j,h,o],[[u,c],[c,r],[r,a],[r,b],[v,a],[m,b],[a,f],[b,f],[f,j],[j,o],[j,h],[h,o]]]},
 'Single agent':()=>{const u=mk('user',150,280),a=mk('agent',500,280),o=mk('response',850,280);return[[u,a,o],[[u,a],[a,o]]]},
 'RAG chatbot':()=>{const u=mk('user',75,280),c=mk('cache',230,280),v=mk('vector',390,280),a=mk('agent',550,280,'Answer agent'),j=mk('evaluator',710,280),o=mk('response',890,280);return[[u,c,v,a,j,o],[[u,c],[c,v],[v,a],[a,j],[j,o]]]},
+'Triage agent':()=>{const u=mk('user',85,280,'Incoming reports'),a=mk('agent',240,280,'Categorize'),t=mk('tool',395,280,'Product data APIs'),d=mk('agent',550,280,'Draft reply'),j=mk('evaluator',705,280,'Rubric score'),h=mk('human',705,450),o=mk('response',890,160,'Routed');
+return[[u,a,t,d,j,h,o],[[u,a],[a,t],[t,d],[d,j],[j,o],[j,h],[h,o]],45]},
 'High stakes':()=>{const u=mk('user',75,280),v=mk('vector',215,180),m=mk('memory',215,380),a=mk('agent',370,280,'Planner'),t=mk('tool',520,280,'Records API'),b=mk('agent',670,280,'Writer'),f=mk('verifier',820,200),h=mk('human',820,400),o=mk('response',925,80),k=mk('fallback',520,430,'Records cache');
 return[[u,v,m,a,t,k,b,f,h,o],[[u,v],[u,m],[v,a],[m,a],[a,t],[t,b],[t,k],[k,b],[b,f],[f,o],[f,h],[h,o]]]}};
-function load(name){const[n,e]=TPL[name]();N=n;E=e.map(([a,b])=>[a.id,b.id]);sel=null}
+function load(name){const[n,e,v]=TPL[name]();N=n;E=e.map(([a,b])=>[a.id,b.id]);vol=v||5000;sel=null}
 const snap=()=>JSON.stringify({N,E,seq,vol});
 function restore(s){const o=JSON.parse(s);N=(o.N||[]).filter(n=>n&&T[n.t]);const ids=new Set(N.map(n=>n.id));E=(o.E||[]).filter(e=>Array.isArray(e)&&ids.has(e[0])&&ids.has(e[1]));vol=+o.vol||vol;sel=null;
 N.forEach(n=>{n.id=String(n.id);n.name=String(n.name??T[n.t].l);n.x=+n.x||500;n.y=+n.y||280;n.down=!!n.down;n.p=n.p||{};const d=T[n.t].p||{};for(const k in d)n.p[k]=n.p[k]==null?d[k][0]:+n.p[k]||0});seq=Math.max(+o.seq||0,N.length+1)}
@@ -212,7 +214,8 @@ $('imp').onclick=()=>{$('impBox').hidden=!$('impBox').hidden};
 $('impGo').onclick=()=>{try{const v=$('impT').value;const o=JSON.parse(v);if(!Array.isArray(o.N)||!o.N.length)throw 0;restore(v);$('impBox').hidden=true;commit()}catch(e){$('impT').value='';$('impT').placeholder='Not a valid design. Paste JSON copied from this page.'}};
 let s0;try{s0=localStorage.getItem('agent-v2')}catch(e){}
 if(s0){try{restore(s0)}catch(e){load('Research pipeline')}}else load('Research pipeline');last=snap();update();
-// Embedded on the home page: report this page's height so the frame fits it exactly.
-if(EMB){const post=()=>parent.postMessage({agentPlaygroundHeight:Math.ceil(document.body.getBoundingClientRect().height)},'/');new ResizeObserver(post).observe(document.body);addEventListener('load',post);post()}
+// Embedded on the home page: report this page's height so the frame fits it exactly,
+// and let the home page load a template by name.
+if(EMB){addEventListener('message',e=>{const k=e.data&&e.data.agentPlaygroundTemplate;if(e.source===parent&&e.origin===location.origin&&typeof k==='string'&&Object.hasOwn(TPL,k)){load(k);commit()}});const post=()=>parent.postMessage({agentPlaygroundHeight:Math.ceil(document.body.getBoundingClientRect().height)},'/');new ResizeObserver(post).observe(document.body);addEventListener('load',post);post()}
 }</script>
 </body></html>
