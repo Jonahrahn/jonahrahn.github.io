@@ -151,3 +151,6 @@ nav.top a.cur{text-decoration:underline;text-decoration-thickness:2px;text-decor
 .apps .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
 .apps .links a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line)}
 .apps .links a.p{background:var(--sky);color:#07090d;border-color:var(--sky)}
+
+/* Who each project is for: lime, like the hero's role tags. */
+.fit{font:600 13px/1.5 var(--mono);color:var(--lime);margin:12px 0 0}
