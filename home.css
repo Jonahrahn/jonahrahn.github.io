@@ -33,7 +33,7 @@ nav.top a.cta{background:var(--sky);color:#07090d;padding:8px 14px;border-radius
 .term .d{color:var(--mute)}.term .ok{color:var(--lime)}.term .cur{color:var(--sky);animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}.tags span{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid currentColor;opacity:.85}
 
-#work{background:var(--night);color:#e6edf3}#work .intro{color:#8b98a9}#work a{color:#fff}
+#datasentinel{background:var(--night);color:#e6edf3}#datasentinel .intro{color:#8b98a9}#datasentinel a{color:#fff}
 .dsfig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#1c2632;margin-top:26px;border-radius:10px;overflow:hidden}
 .dsfig div{background:#0e141b;padding:16px}.dsfig b{font-family:Space Grotesk;font-size:clamp(28px,4vw,42px);display:block;line-height:1;color:#fff}.dsfig span{font-size:14px;color:#8b98a9}
 @media(max-width:700px){.dsfig{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -125,9 +125,16 @@ nav.top a.cur{text-decoration:underline;text-decoration-thickness:2px;text-decor
 .phc .col span{display:block}.phc i{position:absolute;bottom:-18px;left:-6px;font-size:11px;color:#8b98a9;font-style:normal}
 .phs{margin:26px 0 8px;font-size:14px}.lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:#8b98a9}.lg b{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
 .hm{display:grid;gap:2px;font-size:11px;color:#8b98a9}.hm .hh{text-align:center}.hm .hh.l{text-align:left}.hm .cell{height:30px;border-radius:3px}
-@media print{nav.top,#lab,.btns,.filt,textarea{display:none!important}body{background:#fff;color:#000}.hero,#work,.foot,.panel{background:#fff!important;color:#000!important}section{padding:18px 0;break-inside:avoid}}
+@media print{nav.top,#lab,.pgf,.btns,.filt,textarea{display:none!important}body{background:#fff;color:#000}.hero,#datasentinel,.foot,.panel{background:#fff!important;color:#000!important}section{padding:18px 0;break-inside:avoid}}
 
 .more{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:28px;font-size:14px}
 .more .k{color:var(--acc);font-weight:600;margin-right:6px}
 .more a{text-decoration:none;border:1px solid var(--line);background:var(--soft);padding:0 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
 .more a:hover{border-color:var(--sky)}
+
+/* Project 01: the agent playground, embedded from work/agent-playground.html.
+   The frame starts near its usual height; the page inside then reports its exact height. */
+.pg h2{max-width:30ch}.pg h2 em{color:var(--sky);font-style:normal}
+.pgf{margin-top:24px}
+.pgf iframe{display:block;width:100%;height:1240px;border:0;background:transparent;color-scheme:dark}
+@media(max-width:900px){.pgf iframe{height:2000px}}
