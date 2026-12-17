@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent architecture playground · Jonah Rahn</title>
+<meta name="description" content="Design an AI agent system, break it, and see what fails. Wire up routers, agents, tools, retrieval, verifiers and human review; every change reruns 2,000 simulated requests.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta property="og:title" content="Agent architecture playground · Jonah Rahn">
+<meta property="og:description" content="Design an agent. Break it. See what fails. Every change reruns 2,000 simulated requests.">
+<meta property="og:image" content="https://jonahrahn.github.io/images/og-card.png">
+<meta property="og:url" content="https://jonahrahn.github.io/work/agent-playground.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07090d">
+<script>if(/[?&]embed\b/.test(location.search)&&window.parent!==window)document.documentElement.classList.add('emb')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07090d;--p:#0b0f14;--ink:#e6edf3;--mute:#8b98a9;--line:#1c2632;--em:#34d399;--am:#f5b13d;--bl:#6ea8ff;--rd:#ff6b6b;--sky:#22d3ee}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) radial-gradient(circle at 1px 1px,#ffffff0d 1px,transparent 0) 0 0/22px 22px;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:auto;padding:0 18px}.panel{background:var(--p);border:1px solid var(--line);border-radius:14px;padding:18px}
+h2{font-size:clamp(20px,2.6vw,26px);margin-bottom:12px}.mute{color:var(--mute)}
+.btn{font:500 14px Inter,sans-serif;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}.btn:hover{border-color:var(--em)}.btn.on{border-color:var(--em);color:var(--em)}.btn.del{color:var(--rd)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--em);outline-offset:1px}
+.top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding-top:18px;margin-bottom:22px;font:14px "JetBrains Mono",ui-monospace,monospace}.top a{color:var(--ink);text-decoration-color:#fb7185;text-underline-offset:3px}
+.emb body{background:transparent}.emb .solo{display:none!important}.emb .wrap{max-width:none;padding-left:0;padding-right:0}.emb header{padding-top:0}.emb .kpis{margin-top:0}.emb footer{padding:0 0 4px!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>header{padding:28px 0 6px}header h1{font-size:clamp(30px,4.6vw,48px)}header h1 em{color:var(--sky);font-style:normal}header p{max-width:52em;margin:8px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0 12px}.kpi{padding:14px}.kpi b{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(22px,2.6vw,30px);line-height:1.1}.kpi span{font-size:13px;color:var(--mute)}
+.kpi input{font:600 16px Inter,sans-serif;width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 8px;margin-bottom:2px}
+.dl{display:block;font-style:normal;font-size:12px;margin-top:2px;color:var(--mute)}.btn.pr{background:var(--em);border-color:var(--em);color:#06261b;font-weight:600}.btn:disabled{opacity:.45;cursor:default}
+.out{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--bg);margin:6px 0}.out i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute)}.leg span::before{content:'';display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;background:var(--c)}</style>
+<nav class="wrap top solo" aria-label="Site"><a href="../">← Jonah Rahn</a><a href="../#lab">Gallery</a><a href="../resume.pdf">Resume</a></nav>
+<header class="wrap"><h1 class="solo">Design an agent. <em>Break it.</em> See what fails.</h1>
+<p class="mute solo">Drag components onto the board, connect them, and tune each one. Every change reruns 2,000 simulated requests. Knock a component offline to find single points of failure, add a fallback to fix them, pin a baseline to measure the gain, and ask Claude for a design review.</p>
+<div class="kpis" id="kpis"></div>
+<div class="panel" style="padding:14px 18px"><div class="out" id="outbar"></div><div class="leg" id="outleg"></div></div></header>
+
+<style>.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:16px;padding-top:16px;padding-bottom:16px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center}
+.pal{font:500 13px Inter,sans-serif;min-height:38px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.pal::before{content:'+ ';color:var(--c)}.pal:hover{border-color:var(--c)}
+#cv{width:100%;aspect-ratio:1000/560;display:block;background:radial-gradient(#1c2632 1px,transparent 1px) 0 0/22px 22px,#090d12;border:1px solid var(--line);border-radius:14px;touch-action:none;user-select:none}
+#cv text{font-family:Inter,sans-serif;pointer-events:none}
+.flow{stroke-dasharray:5 9;animation:fl 1s linear infinite}@keyframes fl{to{stroke-dashoffset:-14}}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:4px 10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.sl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--em);min-height:30px}.sl b{text-align:right}
+.nm{font:600 16px Inter,sans-serif;width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:42px;padding:0 10px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--rd)}
+@media(max-width:900px){.main{grid-template-columns:1fr}}</style>
+<div class="wrap main">
+<div><div class="tools" id="pal"></div>
+<div style="position:relative"><svg id="cv" viewBox="0 0 1000 560" aria-label="Agent architecture canvas"></svg><svg id="dots" viewBox="0 0 1000 560" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></svg></div>
+<div class="leg" style="margin-top:8px"><span style="--c:#34d399">Correct</span><span style="--c:#f5b13d">Human reviewed</span><span style="--c:#ff6b6b">Wrong answer</span><span style="--c:#ff9e5e">Failed</span><span style="--c:#5b6660">No route</span><span class="mute">Moving dots are sampled requests</span></div>
+<div class="tools" style="margin-top:10px"><span class="mute" style="font-size:14px">Templates:</span><span id="tpl" style="display:contents"></span><span style="flex:1"></span><button class="btn" id="undo">Undo</button></div>
+<p class="mute" style="font-size:13px;margin:4px 0 0">Drag a box to move it. Drag from the dot on a box's right edge to another box to connect. Click a line, then Delete, to remove it.</p></div>
+<div class="panel" id="insp"></div>
+</div>
+
+<style>.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;padding-bottom:20px}
+.br{display:grid;grid-template-columns:110px minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:14px;padding:4px 0}.br .t{height:8px;background:var(--bg);border-radius:4px;overflow:hidden;display:grid;gap:2px}.br .t i{display:block;height:3px;border-radius:2px}
+.warn div{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.warn b{color:var(--am)}.warn .ok b{color:var(--em)}.warn .bad b{color:var(--rd)}</style>
+<div class="wrap split">
+<div class="panel"><h2>Where cost and time go</h2><div class="leg" style="margin-bottom:8px"><span style="--c:var(--em)">Share of cost</span><span style="--c:var(--bl)">Share of processing time</span></div><div id="brk"></div></div>
+<div class="panel"><h2>Diagnosis</h2><div class="warn" id="warn"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn pr" id="ask" disabled>Ask Claude to review this design</button><button class="btn" id="cp">Copy design JSON</button><button class="btn" id="imp">Import JSON</button></div>
+<div id="ai" style="white-space:pre-wrap;margin-top:12px;font-size:15px;line-height:1.6"></div>
+<div id="impBox" hidden style="margin-top:10px"><textarea id="impT" aria-label="Design JSON" style="width:100%;min-height:110px;font:14px ui-monospace,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px"></textarea><button class="btn" id="impGo" style="margin-top:6px">Load design</button></div></div>
+</div>
+<footer class="wrap mute" style="padding:0 18px 40px;font-size:13px">Costs, latencies and error rates are illustrative defaults, not measurements of any model or product. Edit them to match your stack. Offline cache, memory, retrieval and checks are skipped; offline routers, agents, tools and human review fail the request.</footer>
+
+<script>{
+const CLAUDE_URL='https://claude.ai/artifact/9risaQfVHnQszLg3oxBZjd',EMB=document.documentElement.classList.contains('emb');
+const T={user:{l:'User request',c:'#8b98a9',fx:1},response:{l:'Response',c:'#8b98a9',fx:1},
+cache:{l:'Cache',c:'#5fd0a0',d:'Answers repeat requests instantly and skips the rest of the pipeline.',p:{hit:[.25,0,.9,.05,'Hit rate','%'],lat:[.05,0,2,.05,'Latency','s']}},
+router:{l:'Router',c:'#f5b13d',cr:1,d:'Sends each request down one branch instead of all of them.',p:{cost:[.002,0,.05,.001,'Cost per call','$'],lat:[.4,0,5,.1,'Latency','s'],err:[.02,0,.3,.01,'Misroute rate','%']}},
+agent:{l:'Agent',c:'#6ea8ff',cr:1,d:'An LLM call that drafts, plans or reasons.',p:{cost:[.03,0,.5,.005,'Cost per call','$'],lat:[5,.2,60,.2,'Latency','s'],err:[.1,0,.5,.01,'Error rate','%']}},
+tool:{l:'Tool / API',c:'#c4a7ff',cr:1,d:'An external API or function the agent depends on.',p:{cost:[0,0,.1,.001,'Cost per call','$'],lat:[1,0,20,.1,'Latency','s'],err:[.03,0,.5,.01,'Failure rate','%']}},
+fallback:{l:'Fallback model',c:'#7fd6ff',cr:1,d:'Only receives traffic when the component before it is offline or a tool call fails. Wire it from an agent or tool, then on to the next step.',p:{cost:[.01,0,.5,.005,'Cost per call','$'],lat:[3,.2,60,.2,'Latency','s'],err:[.15,0,.5,.01,'Error rate','%']}},
+vector:{l:'Vector DB',c:'#5fd0a0',d:'Retrieval that grounds agents downstream in your documents.',p:{cost:[.001,0,.05,.001,'Cost per call','$'],lat:[.3,0,5,.1,'Latency','s'],eff:[.5,0,.9,.05,'Error cut downstream','%']}},
+memory:{l:'Memory',c:'#5fd0a0',d:'Stored user context that reduces downstream mistakes.',p:{cost:[.001,0,.05,.001,'Cost per call','$'],lat:[.2,0,5,.1,'Latency','s'],eff:[.2,0,.9,.05,'Error cut downstream','%']}},
+verifier:{l:'Verifier',c:'#ff9ec4',d:'Checks claims against evidence and flags problems. Flagged requests go to a connected human review.',p:{cost:[.015,0,.2,.005,'Cost per call','$'],lat:[2.5,0,30,.5,'Latency','s'],catch:[.5,0,1,.05,'Catch rate','%']}},
+evaluator:{l:'Evaluator',c:'#ff9ec4',d:'Scores the draft and flags weak answers for human review.',p:{cost:[.01,0,.2,.005,'Cost per call','$'],lat:[1.5,0,30,.5,'Latency','s'],catch:[.3,0,1,.05,'Catch rate','%']}},
+human:{l:'Human review',c:'#f5b13d',cr:1,d:'Only receives flagged requests. Fixes most real problems, slowly.',p:{cost:[2,0,20,.5,'Cost per review','$'],lat:[120,5,1800,5,'Latency','s'],catch:[.95,0,1,.05,'Fix rate','%'],staff:[2,1,50,1,'Reviewers on shift','n'],mins:[6,1,60,1,'Minutes per review','min']}}};
+const CHK=['verifier','evaluator'],W=130,H=48,$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let base=null,N=[],E=[],seq=1,sel=null,drag=null,vol=5000,undo=[],last='';
+const mk=(t,x,y,name,o={})=>{const p={};for(const k in T[t].p||{})p[k]=T[t].p[k][0];return{id:'n'+seq++,t,x,y,name:name||T[t].l,down:false,p:{...p,...o}}};
+const TPL={
+'Research pipeline':()=>{const u=mk('user',75,280),c=mk('cache',215,280),r=mk('router',360,280),a=mk('agent',520,170,'Research agent'),b=mk('agent',520,390,'Analysis agent'),v=mk('vector',520,60),m=mk('memory',520,500),f=mk('verifier',680,280),j=mk('evaluator',830,280),h=mk('human',830,450),o=mk('response',925,140);
+return[[u,c,r,a,b,v,m,f,j,h,o],[[u,c],[c,r],[r,a],[r,b],[v,a],[m,b],[a,f],[b,f],[f,j],[j,o],[j,h],[h,o]]]},
+'Single agent':()=>{const u=mk('user',150,280),a=mk('agent',500,280),o=mk('response',850,280);return[[u,a,o],[[u,a],[a,o]]]},
+'RAG chatbot':()=>{const u=mk('user',75,280),c=mk('cache',230,280),v=mk('vector',390,280),a=mk('agent',550,280,'Answer agent'),j=mk('evaluator',710,280),o=mk('response',890,280);return[[u,c,v,a,j,o],[[u,c],[c,v],[v,a],[a,j],[j,o]]]},
+'Triage agent':()=>{const u=mk('user',85,280,'Incoming reports'),a=mk('agent',240,280,'Categorize'),t=mk('tool',395,280,'Product data APIs'),d=mk('agent',550,280,'Draft reply',{err:.14}),j=mk('evaluator',705,280,'Rubric score',{catch:.9}),h=mk('human',705,450),o=mk('response',890,160,'Routed');
+return[[u,a,t,d,j,h,o],[[u,a],[a,t],[t,d],[d,j],[j,o],[j,h],[h,o]],45]},
+'High stakes':()=>{const u=mk('user',75,280),v=mk('vector',215,180),m=mk('memory',215,380),a=mk('agent',370,280,'Planner'),t=mk('tool',520,280,'Records API'),b=mk('agent',670,280,'Writer'),f=mk('verifier',820,200),h=mk('human',820,400),o=mk('response',925,80),k=mk('fallback',520,430,'Records cache');
+return[[u,v,m,a,t,k,b,f,h,o],[[u,v],[u,m],[v,a],[m,a],[a,t],[t,b],[t,k],[k,b],[b,f],[f,o],[f,h],[h,o]]]}};
+function load(name){const[n,e,v]=TPL[name]();N=n;E=e.map(([a,b])=>[a.id,b.id]);vol=v||5000;sel=null}
+const snap=()=>JSON.stringify({N,E,seq,vol});
+function restore(s){const o=JSON.parse(s);N=(o.N||[]).filter(n=>n&&T[n.t]);const ids=new Set(N.map(n=>n.id));E=(o.E||[]).filter(e=>Array.isArray(e)&&ids.has(e[0])&&ids.has(e[1]));vol=+o.vol||vol;sel=null;
+N.forEach(n=>{n.id=String(n.id);n.name=String(n.name??T[n.t].l);n.x=+n.x||500;n.y=+n.y||280;n.down=!!n.down;n.p=n.p||{};const d=T[n.t].p||{};for(const k in d)n.p[k]=n.p[k]==null?d[k][0]:+n.p[k]||0});seq=Math.max(+o.seq||0,N.length+1)}
+function commit(){const s=snap();if(s!==last){if(last)undo.push(last);if(undo.length>60)undo.shift();last=s;try{localStorage.setItem('agent-v2',s)}catch(e){}}update()}
+const get=id=>N.find(n=>n.id===id);
+function topo(){const ind={};N.forEach(n=>ind[n.id]=0);E.forEach(([,b])=>ind[b]++);const q=N.filter(n=>!ind[n.id]).map(n=>n.id),o=[];while(q.length){const id=q.shift();o.push(id);E.forEach(([a,b])=>{if(a===id&&!--ind[b])q.push(b)})}return o}
+const reach=(from,to)=>{const s=[from],v=new Set;while(s.length){const x=s.pop();if(x===to)return true;if(v.has(x))continue;v.add(x);E.forEach(([a,b])=>a===x&&s.push(b))}return false};
+function link(a,b){const A=get(a),B=get(b);if(!A||!B||a===b||B.t==='user'||A.t==='response'||E.some(e=>e[0]===a&&e[1]===b)||reach(b,a))return;E.push([a,b]);commit()}
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+function sim(R=2000){const rand=rng(7),ord=topo(),by=Object.fromEntries(N.map(n=>[n.id,n])),outs={};N.forEach(n=>outs[n.id]=[]);E.forEach(([a,b])=>outs[a].push(b));
+const u=N.find(n=>n.t==='user'),nc={},nl={};N.forEach(n=>{nc[n.id]=0;nl[n.id]=0});
+const g={cost:0,calls:0,ok:0,wrong:0,out:0,lost:0,human:0,shipFlag:0,hits:0,fb:0,lat:[],nc,nl,paths:[]};if(!u)return g;
+for(let r=0;r<R;r++){const st={[u.id]:{t:0,w:0,f:1,fl:0}},path=[];let done=null,dead=0,cost=0,calls=0;
+for(const id of ord){const s=st[id];if(!s)continue;const n=by[id],P=n.p,ty=n.t;if(ty==='response'){done=s;break}
+let{t,w,f,fl}=s,hit=0;const add=(c,l)=>{cost+=c;t+=l;nc[id]+=c;nl[id]+=l};
+const fbk=outs[id].filter(c=>by[c].t==='fallback');let fbo=0;
+if(n.down){if(T[ty].cr){if(fbk.length)fbo=1;else{dead=1;break}}}
+else if(ty==='cache'){add(0,P.lat);if(rand()<P.hit)hit=1}
+else if(ty==='router'){add(P.cost,P.lat);calls++;if(rand()<P.err)w=1}
+else if(ty==='agent'||ty==='fallback'){add(P.cost,P.lat);calls++;if(rand()<P.err*f)w=1}
+else if(ty==='tool'){add(P.cost,P.lat);if(rand()<P.err){if(fbk.length)fbo=1;else w=1}}
+else if(ty==='vector'||ty==='memory'){add(P.cost,P.lat);f*=1-P.eff}
+else if(CHK.includes(ty)){add(P.cost,P.lat);calls++;if(w?rand()<P.catch:rand()<.03)fl=1}
+else if(ty==='human'){add(P.cost,P.lat);g.human++;if(w&&rand()<P.catch)w=0;fl=0}
+if(hit){g.hits++;done={t,w:0,fl:0};break}
+if(fbo)g.fb++;let ch=fbo?fbk:outs[id].filter(c=>by[c].t!=='fallback');if(!fbo&&ty==='router'&&!n.down&&ch.length)ch=[ch[Math.floor(rand()*ch.length)]];
+const hu=ch.filter(c=>by[c].t==='human'),nh=ch.filter(c=>by[c].t!=='human');if(hu.length)ch=fl?hu:(nh.length?nh:hu);
+for(const c of ch){if(r<60)path.push([id,c]);const o=st[c];st[c]=o?{t:Math.max(o.t,t),w:o.w|w,f:Math.min(o.f,f),fl:o.fl|fl}:{t,w,f,fl}}}
+g.cost+=cost;g.calls+=calls;if(dead)g.out++;else if(!done)g.lost++;else{g.lat.push(done.t);if(done.w)g.wrong++;else g.ok++;if(done.fl&&done.w)g.shipFlag++}
+if(r<60)g.paths.push({e:path,o:dead?'dead':!done?'lost':done.w?'bad':path.some(([,b])=>by[b].t==='human')?'human':'ok'})}
+g.lat.sort((a,b)=>a-b);const q=p=>g.lat.length?g.lat[Math.min(g.lat.length-1,Math.floor(g.lat.length*p))]:0;Object.assign(g,{R,p50:q(.5),p95:q(.95),avg:g.cost/R,cpr:g.calls/R});return g}
+
+const fs=s=>s>=90?(s/60).toFixed(1)+' min':s.toFixed(1)+' s',pc=x=>(x*100).toFixed(x<.1&&x>0?1:0)+'%',usd=x=>'$'+(x>=1000?Math.round(x).toLocaleString():x>=1?x.toFixed(2):x.toFixed(3));
+let G;
+function update(){G=sim();render();inspector();metrics()}
+function metrics(){const g=G,succ=g.ok/g.R;
+const cur={avg:g.avg,p50:g.p50,p95:g.p95,succ,cpr:g.cpr},dl=(k,low,f)=>{if(!base)return'';const d=cur[k]-base[k];if(Math.abs(d)<1e-9)return'<em class="dl">no change</em>';return`<em class="dl" style="color:${(low?d<0:d>0)?'var(--em)':'var(--rd)'}">${d>0?'+':'-'}${f(Math.abs(d))} vs baseline</em>`};
+$('kpis').innerHTML=[[usd(g.avg),'cost per request','var(--ink)',dl('avg',1,usd)],[usd(g.avg*vol*30),'monthly cost','var(--am)',dl('avg',1,x=>usd(x*vol*30))],[fs(g.p50),'median latency','var(--ink)',dl('p50',1,fs)],[fs(g.p95),'p95 latency',g.p95>60?'var(--rd)':'var(--ink)',dl('p95',1,fs)],[pc(succ),'correct answers',succ>=.95?'var(--em)':succ>=.88?'var(--am)':'var(--rd)',dl('succ',0,x=>(x*100).toFixed(1)+' pts')],[g.cpr.toFixed(1),'model calls per request','var(--ink)',dl('cpr',1,x=>x.toFixed(1))]].map(([b,s,c,d])=>`<div class="panel kpi"><b style="color:${c}">${b}</b><span>${s}</span>${d}</div>`).join('')+`<div class="panel kpi"><input id="vol" type="number" min="0" step="100" value="${vol}" aria-label="Requests per day"><span>requests per day</span></div><div class="panel kpi"><button class="btn" id="pin" style="width:100%;justify-content:center">${base?'Re-pin baseline':'Pin as baseline'}</button><span>${base?'<a href="#" id="unpin" style="color:var(--mute)">Clear baseline</a>':'Then change the design to compare'}</span></div>`;
+$('pin').onclick=()=>{base=cur;metrics()};if($('unpin'))$('unpin').onclick=e=>{e.preventDefault();base=null;metrics()};
+const parts=[['Correct',g.ok,'var(--em)'],['Wrong answer shipped',g.wrong,'var(--rd)'],['Failed (component down)',g.out,'#ff9e5e'],['No route to response',g.lost,'#5b6660']];
+$('outbar').innerHTML=parts.map(([,v,c])=>`<i style="width:${v/g.R*100}%;background:${c}"></i>`).join('');
+$('outleg').innerHTML=parts.map(([l,v,c])=>`<span style="--c:${c}">${l} ${pc(v/g.R)}</span>`).join('');
+const tc=Object.values(g.nc).reduce((a,b)=>a+b,0)||1,tl=Object.values(g.nl).reduce((a,b)=>a+b,0)||1;
+const rows=N.filter(n=>!T[n.t].fx).map(n=>({n,c:g.nc[n.id]/tc,l:g.nl[n.id]/tl})).sort((a,b)=>b.c+b.l-a.c-a.l);
+$('brk').innerHTML=rows.map(r=>`<div class="br"><span>${esc(r.n.name)}</span><div class="t"><i style="width:${r.c*100}%;background:var(--em)"></i><i style="width:${r.l*100}%;background:var(--bl)"></i></div><b style="font-size:13px">${pc(Math.max(r.c,r.l))}</b></div>`).join('')||'<p class="mute">Add components to see a breakdown.</p>';
+const W2=[],has=t=>N.some(n=>n.t===t&&!n.down),bot=rows.slice().sort((a,b)=>b.l-a.l)[0];
+if(g.lost/g.R>.01)W2.push(['bad','No route to the response.',`${pc(g.lost/g.R)} of requests dead end. Connect every branch to the response.`]);
+N.filter(n=>n.down).forEach(n=>W2.push(T[n.t].cr&&E.some(e=>e[0]===n.id&&get(e[1])?.t==='fallback')?['',esc(n.name)+' is offline.','Its fallback model is carrying the traffic.']:T[n.t].cr?['bad',`${esc(n.name)} is a single point of failure.`,`With it offline ${pc(g.out/g.R)} of requests fail. Add a fallback path or redundancy.`]:['',esc(n.name)+' is offline.','The pipeline degrades gracefully but loses its benefit.']));
+if(!N.some(n=>CHK.includes(n.t)))W2.push(['bad','No quality gate.','Every wrong answer goes straight to users. Add a verifier or evaluator.']);
+if(g.shipFlag/g.R>.005)W2.push(['','Flags go nowhere.',`${pc(g.shipFlag/g.R)} of requests were flagged as wrong and shipped anyway. Connect a human review to the checker.`]);
+if(g.human/g.R>.08)W2.push(['',`Human review handles ${pc(g.human/g.R)} of traffic.`,'That drives p95 latency and labor cost. Raise upstream accuracy or tighten what gets flagged.']);
+const hn=N.find(n=>n.t==='human'&&!n.down);if(hn&&g.human&&vol){const pd=g.human/g.R*vol,cap=hn.p.staff*480/hn.p.mins;W2.push(pd>cap?['bad','Review queue overflows.',`About ${Math.round(pd).toLocaleString()} reviews a day against capacity for ${Math.round(cap).toLocaleString()} (8 hour shifts). The backlog grows by ${Math.round(pd-cap).toLocaleString()} a day. Add reviewers or flag less.`]:['ok','Review team keeps up.',`${Math.round(pd).toLocaleString()} reviews a day uses ${pc(pd/cap)} of capacity.`])}
+if(g.fb/g.R>.01)W2.push(['',`Fallback handles ${pc(g.fb/g.R)} of traffic.`,'Redundancy is doing real work. Watch its error rate.']);
+if(!has('vector')&&!has('memory')&&N.some(n=>n.t==='agent'))W2.push(['','Ungrounded agents.','Without retrieval or memory, agents run at their full error rate.']);
+const fan=N.find(n=>n.t!=='router'&&E.filter(e=>e[0]===n.id&&get(e[1])?.t==='agent').length>1);if(fan)W2.push(['','Redundant calls.',`${esc(fan.name)} sends every request to several agents. A router would pick one.`]);
+if(!has('cache'))W2.push(['','No cache.','Repeat questions pay full price and full latency.']);
+if(bot&&bot.l>.4)W2.push(['',`${esc(bot.n.name)} is the bottleneck.`,`It accounts for ${pc(bot.l)} of processing time.`]);
+if(!W2.length)W2.push(['ok','Looks solid.','Knock a component offline to stress test it.']);
+$('warn').innerHTML=W2.map(([c,b,t])=>`<div class="${c}"><b>${b}</b> ${t}</div>`).join('');
+$('vol').onchange=e=>{vol=Math.max(0,+e.target.value||0);commit()}}
+
+function render(tmp){const ed=E.map(([a,b],i)=>{const A=get(a),B=get(b);if(!A||!B)return'';const x1=A.x+W/2,y1=A.y,x2=B.x-W/2,y2=B.y,dx=Math.max(40,Math.abs(x2-x1)/2),d=`M${x1} ${y1} C${x1+dx} ${y1} ${x2-dx} ${y2} ${x2} ${y2}`,on=sel&&sel.e===i,dim=A.down||B.down;
+return`<g data-e="${i}" style="cursor:pointer"><path d="${d}" stroke="transparent" stroke-width="16" fill="none"/><path d="${d}" stroke="${on?'#34d399':dim?'#3a2626':'#2f4656'}" stroke-width="${on?3:2}" fill="none" ${B.t==='fallback'||B.t==='human'?'stroke-dasharray="6 5"':''}/></g>`}).join('');
+const nd=N.map(n=>{const c=T[n.t].c,on=sel&&sel.n===n.id;return`<g data-id="${n.id}" style="cursor:grab"><rect x="${n.x-W/2}" y="${n.y-H/2}" width="${W}" height="${H}" rx="10" fill="${n.down?'#1d1313':'#0e141b'}" stroke="${n.down?'#ff6b6b':on?'#34d399':c}" stroke-width="${on?3:1.5}" ${n.down?'stroke-dasharray="5 4"':''}/><rect x="${n.x-W/2}" y="${n.y-H/2}" width="5" height="${H}" rx="2" fill="${c}"/>
+<text x="${n.x+2}" y="${n.y-2}" fill="${n.down?'#8b98a9':'#e6edf3'}" font-size="13" font-weight="600" text-anchor="middle">${esc(n.name.length>17?n.name.slice(0,16)+'…':n.name)}</text><text x="${n.x+2}" y="${n.y+14}" fill="${n.down?'#ff6b6b':'#8b98a9'}" font-size="11" text-anchor="middle">${n.down?'Offline':T[n.t].p&&n.p.lat!=null?fs(n.p.lat)+(n.p.cost?' · '+usd(n.p.cost):''):T[n.t].l}</text>
+${n.t!=='response'?`<circle data-port="${n.id}" cx="${n.x+W/2}" cy="${n.y}" r="8" fill="#07090d" stroke="${c}" stroke-width="2" style="cursor:crosshair"/>`:''}</g>`}).join('');
+let t='';if(drag&&drag.mode==='link'){const A=get(drag.from);t=`<path d="M${A.x+W/2} ${A.y} L${drag.x} ${drag.y}" stroke="#34d399" stroke-width="2" stroke-dasharray="4 4" fill="none"/>`}
+$('cv').innerHTML=ed+nd+t}
+
+function inspector(){const el=$('insp');
+if(sel&&sel.e!=null&&E[sel.e]){const[a,b]=E[sel.e];el.innerHTML=`<h2>Connection</h2><p style="margin:0 0 12px">${esc(get(a).name)} → ${esc(get(b).name)}</p><button class="btn del" id="rm">Delete connection</button>`;$('rm').onclick=()=>{E.splice(sel.e,1);sel=null;commit()};return}
+const n=sel&&get(sel.n);if(!n){el.innerHTML=`<h2>Inspector</h2><p class="mute" style="margin:0">Click a component to tune its cost, latency and error rate, or take it offline.</p><p class="mute" style="font-size:14px">New to agent design? Start from the Research pipeline template, then try taking the verifier offline.</p>`;return}
+const ty=T[n.t];el.innerHTML=`<h2 style="color:${ty.c}">${ty.l}</h2>${ty.fx?`<p class="mute" style="margin:0">${n.t==='user'?'Every request starts here.':'Requests that reach this box count as answered.'}</p>`:`<input class="nm" id="nm" value="${esc(n.name)}" aria-label="Component name"><p class="mute" style="font-size:14px;margin:8px 0">${ty.d}</p>
+${Object.entries(ty.p).map(([k,[,mn,mx,st,l,u]])=>`<div class="sl"><label for="p-${k}">${l}</label><b id="v-${k}"></b><input type="range" id="p-${k}" min="${mn}" max="${mx}" step="${st}" value="${n.p[k]}"></div>`).join('')}
+<label class="chk"><input type="checkbox" id="dn" ${n.down?'checked':''}> Take offline</label><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="dup">Duplicate</button><button class="btn del" id="rm">Delete</button></div>`}`;
+if(ty.fx)return;const show=()=>Object.entries(ty.p).forEach(([k,a])=>{const v=n.p[k];$('v-'+k).textContent=a[5]==='%'?pc(v):a[5]==='$'?usd(v):a[5]==='n'?v:a[5]==='min'?v+' min':fs(v)});show();
+Object.keys(ty.p).forEach(k=>{const r=$('p-'+k);r.oninput=()=>{n.p[k]=+r.value;show();G=sim();render();metrics()};r.onchange=commit});
+$('nm').onchange=e=>{n.name=e.target.value.trim()||ty.l;commit()};$('dn').onchange=e=>{n.down=e.target.checked;commit()};
+$('rm').onclick=()=>{N=N.filter(x=>x!==n);E=E.filter(e=>e[0]!==n.id&&e[1]!==n.id);sel=null;commit()};
+$('dup').onclick=()=>{const c={...n,id:'n'+seq++,p:{...n.p},x:Math.min(930,n.x+30),y:Math.min(530,n.y+60),name:n.name+' 2'};N.push(c);E.filter(e=>e[1]===n.id).forEach(e=>E.push([e[0],c.id]));E.filter(e=>e[0]===n.id).forEach(e=>E.push([c.id,e[1]]));sel={n:c.id};commit()}}
+
+const cv=$('cv'),pt=e=>{const p=cv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(cv.getScreenCTM().inverse())};
+cv.addEventListener('pointerdown',e=>{const p=pt(e),port=e.target.closest('[data-port]'),nd=e.target.closest('[data-id]'),ed=e.target.closest('[data-e]');
+if(port)drag={mode:'link',from:port.dataset.port,x:p.x,y:p.y};else if(nd){const n=get(nd.dataset.id);drag={mode:'move',n,dx:p.x-n.x,dy:p.y-n.y};sel={n:n.id}}else if(ed)sel={e:+ed.dataset.e};else sel=null;
+cv.setPointerCapture(e.pointerId);render();inspector()});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e);if(drag.mode==='move'){drag.n.x=Math.max(W/2,Math.min(1000-W/2,p.x-drag.dx));drag.n.y=Math.max(H/2,Math.min(560-H/2,p.y-drag.dy))}else{drag.x=p.x;drag.y=p.y}render()});
+cv.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;if(d.mode==='link'){const tg=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-id]');if(tg)link(d.from,tg.dataset.id);else render()}else commit()});
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if((e.key==='Delete'||e.key==='Backspace')&&sel){if(sel.e!=null){E.splice(sel.e,1);sel=null;commit()}else{const n=get(sel.n);if(n&&!T[n.t].fx){N=N.filter(x=>x!==n);E=E.filter(x=>x[0]!==n.id&&x[1]!==n.id);sel=null;commit()}}}if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();doUndo()}});
+function doUndo(){if(!undo.length)return;last=undo.pop();restore(last);try{localStorage.setItem('agent-v2',last)}catch(e){}update()}
+$('undo').onclick=doUndo;
+$('pal').innerHTML=Object.entries(T).filter(([,v])=>!v.fx).map(([k,v])=>`<button class="pal" data-t="${k}" style="--c:${v.c}">${v.l}</button>`).join('');
+$('pal').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const n=mk(b.dataset.t,440+Math.round(Math.random()*120),240+Math.round(Math.random()*80));N.push(n);sel={n:n.id};commit()};
+$('tpl').innerHTML=Object.keys(TPL).map(k=>`<button class="btn" data-k="${k}">${k}</button>`).join('');
+$('tpl').onclick=e=>{const b=e.target.closest('[data-k]');if(b){load(b.dataset.k);commit()}};
+const bez=(A,B,u)=>{const x1=A.x+W/2,y1=A.y,x2=B.x-W/2,y2=B.y,dx=Math.max(40,Math.abs(x2-x1)/2),q=1-u;return[q*q*q*x1+3*q*q*u*(x1+dx)+3*q*u*u*(x2-dx)+u*u*u*x2,q*q*q*y1+3*q*q*u*y1+3*q*u*u*y2+u*u*u*y2]};
+const OC={ok:'#34d399',bad:'#ff6b6b',dead:'#ff9e5e',lost:'#5b6660',human:'#f5b13d'};let D=[],pi=0;
+function tick(){if(G&&G.paths.length&&D.length<16&&Math.random()<.07){const p=G.paths[pi++%G.paths.length];if(p.e.length)D.push({p,i:0,u:0})}
+let o='';D=D.filter(d=>{d.u+=.03;if(d.u>=1){d.u=0;d.i++}if(d.i>=d.p.e.length)return false;const A=get(d.p.e[d.i][0]),B=get(d.p.e[d.i][1]);if(!A||!B)return false;const[x,y]=bez(A,B,d.u);o+=`<circle cx="${x}" cy="${y}" r="5.5" fill="${OC[d.p.o]}" stroke="#07090d" stroke-width="1.5"/>`;return true});
+$('dots').innerHTML=o}
+// Animate the sampled-request dots only while the board is on screen.
+let vis=true,running=false;const frame=()=>{if(!vis){running=false;return}tick();requestAnimationFrame(frame)},start=()=>{if(!running){running=true;requestAnimationFrame(frame)}};
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){if('IntersectionObserver'in window)new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;if(vis)start()}).observe(cv);start()}
+// The AI review needs Claude's runtime. Elsewhere the button opens the original on Claude.
+let sample=null;
+if(window.claude){window.claude.use('sample').then(s=>{sample=s;$('ask').disabled=!s;if(!s)$('ai').textContent=''}).catch(()=>{})}
+else{const a=document.createElement('a');a.className='btn pr';a.id='ask';a.href=CLAUDE_URL;a.target='_blank';a.rel='noopener';a.textContent='Ask Claude to review this design ↗';$('ask').replaceWith(a);
+$('ai').innerHTML='<span class="mute" style="font-size:14px">The review runs on Claude. To bring your design along, copy the design JSON here, then use Import JSON there.</span>'}
+if(window.claude)$('ask').onclick=async()=>{if(!sample)return;const g=G,r=x=>+(x/g.R).toFixed(3),d={components:N.map(n=>({id:n.id,type:n.t,name:n.name,offline:n.down,settings:n.p})),connections:E,results:{costPerRequest:+g.avg.toFixed(4),medianLatencyS:+g.p50.toFixed(2),p95LatencyS:+g.p95.toFixed(2),correct:r(g.ok),wrongShipped:r(g.wrong),failed:r(g.out),noRoute:r(g.lost),humanReviewShare:r(g.human),fallbackShare:r(g.fb),requestsPerDay:vol}};
+$('ask').disabled=true;$('ai').textContent='Reviewing…';
+try{await sample(`You are a staff engineer reviewing an LLM agent architecture built in a design playground. Simulator rules: a router sends each request down one branch; vector DB and memory cut the error rate of downstream agents; verifiers and evaluators flag wrong answers and send flagged requests to a connected human review; fallback models only get traffic when the component before them is offline or a tool call fails; offline routers, agents, tools and human review fail requests, other offline components are skipped. All numbers are illustrative.\n\nDesign and simulated results:\n${JSON.stringify(d)}\n\nWrite a tight review in plain text with no markdown symbols: first the single biggest risk; then three specific changes, each naming components and settings and its expected effect on cost, latency or accuracy; then one question an interviewer might ask about this design, with a strong answer. Under 220 words.`,{modelTier:'default',onText:({text})=>{$('ai').textContent=text}})}
+catch(e){$('ai').textContent=e.code==='rate_limited'?'Rate limited. Try again in a minute.':'The review failed. Try again.'}$('ask').disabled=false};
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(snap());$('cp').textContent='Copied'}catch(e){$('cp').textContent='Copy blocked'}setTimeout(()=>$('cp').textContent='Copy design JSON',1500)};
+$('imp').onclick=()=>{$('impBox').hidden=!$('impBox').hidden};
+$('impGo').onclick=()=>{try{const v=$('impT').value;const o=JSON.parse(v);if(!Array.isArray(o.N)||!o.N.length)throw 0;restore(v);$('impBox').hidden=true;commit()}catch(e){$('impT').value='';$('impT').placeholder='Not a valid design. Paste JSON copied from this page.'}};
+let s0;try{s0=localStorage.getItem('agent-v2')}catch(e){}
+if(s0){try{restore(s0)}catch(e){load('Research pipeline')}}else load('Research pipeline');last=snap();update();
+// Embedded on the home page: report this page's height so the frame fits it exactly,
+// and let the home page load a template by name.
+if(EMB){addEventListener('message',e=>{const k=e.data&&e.data.agentPlaygroundTemplate;if(e.source===parent&&e.origin===location.origin&&typeof k==='string'&&Object.hasOwn(TPL,k)){load(k);commit()}});const post=()=>parent.postMessage({agentPlaygroundHeight:Math.ceil(document.body.getBoundingClientRect().height)},'/');new ResizeObserver(post).observe(document.body);addEventListener('load',post);post()}
+}</script>
+</body></html>

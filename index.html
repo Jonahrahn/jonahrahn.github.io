@@ -39,7 +39,7 @@
 <h1>Jonah Rahn<span class="c">_</span> I find what's wrong with data, then build the check that keeps it fixed.</h1>
 <p class="sub">Strong SQL and Python, production debugging, red teaming and rubric design. Orange County, California. Open to remote, or hybrid in OC.</p>
 <p class="prev">Previously <b>Scale AI</b> · <b>Oasis Health</b> · <b>UC Santa Cruz</b> Linguistics</p>
-<div class="ctas"><a class="p" href="resume.pdf">Resume (PDF)</a><a href="https://www.linkedin.com/in/jonah-rahn">LinkedIn</a><a href="#work">See the work</a></div></div>
+<div class="ctas"><a class="p" href="resume.pdf">Resume (PDF)</a><a href="https://www.linkedin.com/in/jonah-rahn">LinkedIn</a><a href="#playground">Try the agent playground</a></div></div>
 <pre class="term" aria-label="Summary"><span class="d">$</span> whoami
 jonah_rahn  <span class="d"># ai ops · evals · data quality</span>
 <span class="d">$</span> cat stack.txt
@@ -90,17 +90,45 @@ scale_ai/  oasis_health/  ucsc_linguistics/
 </div></div>
 
 </div></section>
+<section class="lead pg" id="playground"><div class="wrap">
+<span class="k">Project 03 · Agent architecture playground</span>
+<h2>Design an agent. <em>Break it.</em> See what fails.</h2>
+<p class="intro">Wire up routers, agents, tools, retrieval, verifiers and human review, then tune each one's cost, latency and error rate. Every change reruns 2,000 simulated requests. Knock a component offline to find single points of failure, add a fallback to fix them, and pin a baseline to measure the gain.</p>
+<p class="intro">It models the same pieces as the triage agent I built at Oasis Health: an agent calling product data APIs, a rubric score that sends unclear cases to human review, and the people doing that review. <a href="#pgf" data-pg-tpl="Triage agent">Load the Triage agent template</a> to see that system's shape. It runs at 45 reports a day and sends about 1 in 4 to human review, like the real one. The costs, latencies and error rates are illustrative, not Oasis data.</p>
+<div class="tags" style="color:var(--mute)"><span>LLM agents</span><span>System design</span><span>Reliability</span><span>Human in the loop</span><span>JavaScript</span></div>
+<div class="pgf"><iframe id="pgf" src="work/agent-playground.html?embed" title="Agent architecture playground" loading="lazy"></iframe></div>
+<p class="note"><a href="work/agent-playground.html">Open the playground full screen ↗</a></p>
+</div></section>
+<section class="lead" id="apps"><div class="wrap">
+<span class="k">Also shipped · Live apps</span>
+<h2>Two map apps, built and shipped.</h2>
+<div class="apps">
+<article><a class="shot" href="https://jonahrahn.github.io/rock-hound/" aria-label="Open Rock Hound"><img src="images/projects/app-rock-hound.jpg" width="1200" height="750" loading="lazy" alt="Rock Hound: a terrain map of Utah and Nevada with USGS records as small dots, curated digs as gold pins, and the Topaz Mountain card open"></a>
+<div class="body"><h3>Rock Hound</h3>
+<p>A free rockhounding map of North America: 120 hand-picked dig sites, 123,000+ USGS mine and prospect records, a mineral field guide, and a trip planner that exports to GPS.</p>
+<p class="mute">The data work: the import filters the USGS Mineral Resources Data System by quality grade, drops records with no name or with coordinates outside North America, and removes duplicates before anything reaches the map.</p>
+<div class="tags" style="color:var(--mute)"><span>React</span><span>TypeScript</span><span>USGS data</span><span>Leaflet</span></div>
+<div class="links"><a class="p" href="https://jonahrahn.github.io/rock-hound/">Open the map ↗</a><a href="https://github.com/Jonahrahn/rock-hound">Code</a></div></div></article>
+<article><a class="shot" href="https://jonahrahn.github.io/Lingua-Cultura-Atlas/" aria-label="Open Lingua Cultura Atlas"><img src="images/projects/app-lingua-cultura-atlas.jpg" width="1200" height="717" loading="lazy" alt="Lingua Cultura Atlas at 800 BCE: language areas over the Mediterranean and Middle East, with the How writing began tour open"></a>
+<div class="body"><h3>Lingua Cultura Atlas</h3>
+<p>An interactive map of how the world's languages and cultures spread across 50,000 years: 160 languages in 19 families, 133 historical regions on a timeline, guided tours, and 1,160 UNESCO World Heritage sites.</p>
+<p class="mute">Every historical region says how certain it is: written sources, excavation, or reconstruction from language evidence. Fourteen headless browser checks run on every push.</p>
+<div class="tags" style="color:var(--mute)"><span>JavaScript</span><span>Leaflet</span><span>GeoJSON</span><span>Python data tools</span></div>
+<div class="links"><a class="p" href="https://jonahrahn.github.io/Lingua-Cultura-Atlas/">Open the atlas ↗</a><a href="https://github.com/Jonahrahn/Lingua-Cultura-Atlas">Code</a></div></div></article>
+</div>
+</div></section>
 <section id="also"><div class="wrap">
 <h2>Experience</h2>
 <div class="also">
 <article><span class="k">Oasis Health · Contract, 5 months</span><h3>Product data quality and an LLM triage agent</h3>
 <p>Built a multi-step Claude agent that categorized, prioritized, drafted replies to and routed 40 to 50 product data and user reports a day. A rubric based confidence threshold sent unclear cases, about 1 in 4, to human review, and those reviews drove rubric fixes. Integrated 5+ product data APIs and owned debugging across logs, APIs and the data layer.</p>
-<div class="flow" aria-label="Triage flow"><span>Reports</span><i>→</i><span>Agent</span><i>→</i><span>Rubric score</span><i>→</i><span class="h">Unclear: human</span></div></article>
+<div class="flow" aria-label="Triage flow"><span>Reports</span><i>→</i><span>Agent</span><i>→</i><span>Rubric score</span><i>→</i><span class="h">Unclear: human</span></div>
+<p><a href="#pgf" data-pg-tpl="Triage agent">Model this agent in the playground</a></p></article>
 <article><span class="k">Scale AI</span><h3>LLM evaluation and red teaming</h3>
 <p>Operations Associate and GenAI Specialist on 15+ frontier model projects: adversarial prompt writing, rubric based scoring, reviewer workflows, model quality and data quality checks before training. Specific work stays confidential.</p></article>
 <article><span class="k">Linguistics · UC Santa Cruz</span><h3>Language data and agents</h3>
 <p>B.A. Linguistics, plus a UC Davis data science bootcamp. Built an interactive atlas of language families and heritage sites through time, and a planner, research and validator agent pipeline for endangered language data.</p>
-<p><a href="https://github.com/Jonahrahn/Lingua-Cultura-Atlas">Atlas</a> · <a href="https://github.com/Jonahrahn/Linguistic-Preservation-Project">Agent</a></p></article>
+<p><a href="https://jonahrahn.github.io/Lingua-Cultura-Atlas/">Atlas</a> · <a href="https://github.com/Jonahrahn/Linguistic-Preservation-Project">Agent</a></p></article>
 </div></div></section>
 <section id="lab"><div class="wrap">
 <h2>Gallery: every repo, visualized</h2>
@@ -118,5 +146,14 @@ scale_ai/  oasis_health/  ucsc_linguistics/
 <div class="row"><a href="https://www.linkedin.com/in/jonah-rahn">LinkedIn</a><a href="resume.pdf">Resume</a><a href="https://github.com/Jonahrahn">GitHub</a></div>
 </div></footer>
 <div id="gtip" hidden></div>
+<script>{
+// Agent playground frame: fit it to the page inside, and let links here load a template into it.
+const f=document.getElementById('pgf');let want=null;
+const ready=()=>{try{return f.contentDocument.readyState==='complete'&&f.contentWindow.location.href!=='about:blank'}catch(e){return false}};
+const send=()=>{if(want&&ready()){f.contentWindow.postMessage({agentPlaygroundTemplate:want},'/');want=null}};
+f.addEventListener('load',send);
+addEventListener('message',e=>{const h=e.data&&e.data.agentPlaygroundHeight;if(e.source===f.contentWindow&&typeof h==='number'&&h>200)f.style.height=Math.min(h,6000)+'px'});
+document.querySelectorAll('[data-pg-tpl]').forEach(a=>a.addEventListener('click',()=>{want=a.dataset.pgTpl;send()}));
+}</script>
 </body>
 </html>
