@@ -21,7 +21,7 @@ Backend engineer and AI evaluation specialist. Most recently built backend safet
 ## Experience
 
 ### Oasis Health · Backend Engineer
-**Jan 2026 to May 2026 · New Haven, CT**
+**New Haven, CT**
 
 - Built the backend safety-scoring service that ranks consumer products against verified contaminant thresholds and surfaces risk indicators to the mobile clients. **500k+** requests per day across **20+** managed endpoints.
 - Designed the data layer behind the scoring engine and rolled out the new scoring pipeline to **100%** of production traffic.
