@@ -207,14 +207,6 @@ const usmap=(x,w,h)=>{const LX=-125,RX=-66,TY=50,BY=24,sc=Math.min((w-16)/(RX-LX
 const near=(pts,mx,my,r=10)=>{let b=null,d=r*r;for(const p of pts){const q=(p[0]-mx)**2+(p[1]-my)**2;if(q<d){d=q;b=p}}return b};
 
 const T=[];
-/* 1 Atlas */
-T.push({id:'atlas',repo:'Lingua-Cultura-Atlas',title:'Where language families live',cap:`${V.fam.length} language family ranges from the Atlas. Hover a region, or pick a family to light it up.`,ctl:'<select id="famsel" aria-label="Language family"><option value="">All families</option>'+V.fam.map((f,i)=>`<option value="${i}">${E(f[0])}</option>`).join('')+'</select>',
- init(el){const cv=el.querySelector('canvas');let sel='',paths=[];
-  const pal=i=>`hsl(${(i*137)%360} 65% 58%)`;
-  const draw=()=>{const [x,w,h]=fitc(cv),P=world(x,w,h);paths=[];V.fam.forEach((f,i)=>{const pa=new Path2D();f[2].forEach(r=>{let p0=null;for(let j=0;j<r.length;j+=2){const [a,b]=P(r[j],r[j+1]);if(p0===null||Math.abs(a-p0)>w/2)pa.moveTo(a,b);else pa.lineTo(a,b);p0=a}});paths.push(pa);
-   x.globalAlpha=sel===''?.45:(sel==i?.85:.08);x.fillStyle=pal(i);x.fill(pa);x.globalAlpha=1})};
-  cv.onmousemove=ev=>{const r=cv.getBoundingClientRect(),x=cv.getContext('2d'),r2=devicePixelRatio||1;x.save();x.setTransform(r2,0,0,r2,0,0);const hit=[];paths.forEach((p,i)=>{if(x.isPointInPath(p,ev.clientX-r.left,ev.clientY-r.top))hit.push(V.fam[i][0])});x.restore();show(ev,hit.length?hit.join(' · '):'')};cv.onmouseleave=hide;
-  el.querySelector('#famsel').onchange=e=>{sel=e.target.value;draw()};new ResizeObserver(draw).observe(cv)}});
 /* 2 CDC mental health */
 T.push({id:'mh',repo:'Mental_Health_Predictor',title:'Poor mental health days, 500 US cities',cap:(()=>{const s=V.mh.slice().sort((a,b)=>b[4]-a[4]);return `Share of adults with 14+ poor mental health days a month, CDC 500 Cities. Pink is higher. Highest: ${s[0][0]}, ${s[0][1]} (${s[0][4]}%). Lowest: ${s.at(-1)[0]}, ${s.at(-1)[1]} (${s.at(-1)[4]}%). Hover a city.`})(),
  init(el){const cv=el.querySelector('canvas');let pts=[];const v=V.mh.map(m=>m[4]),lo=Math.min(...v),hi=Math.max(...v);
@@ -289,7 +281,7 @@ const g=document.getElementById('gal');
 g.insertAdjacentHTML('afterbegin',T.map(t=>`<figure class="gt" id="g-${t.id}"><figcaption><h3>${E(t.title)}</h3><a href="https://github.com/Jonahrahn/${t.repo}">${E(t.repo)}</a></figcaption>${t.html?'<div class="box"></div>':'<canvas></canvas>'}<div class="gc">${t.ctl||''}<p>${E(t.cap)}</p></div></figure>`).join(''));
 T.forEach(t=>t.init(document.getElementById('g-'+t.id)));
 
-const ORDER=['g-mh','g-movies','g-charity','g-atlas','g-election','g-weather','c-seis','g-ph','g-schools','c-ufo','g-pyber','g-crypto','c-wave','g-kick','c-dish'];
+const ORDER=['g-mh','g-movies','g-charity','g-election','g-weather','c-seis','g-ph','g-schools','c-ufo','g-pyber','g-crypto','c-wave','g-kick','c-dish'];
 const lab=document.getElementById('labg');ORDER.forEach(id=>{const el=document.getElementById(id);const fig=el&&(el.tagName==='CANVAS'?el.closest('figure'):el);if(fig)g.appendChild(fig)});
 if(lab&&!lab.children.length)lab.remove();
 }

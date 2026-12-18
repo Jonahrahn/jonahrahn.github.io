@@ -35,7 +35,7 @@
 <body>
 <nav class="top" aria-label="Sections"><div class="wrap"><b>Jonah Rahn</b><a href="#work">Work</a><a href="#lab">Gallery</a><a href="#also">Experience</a><a class="cta" href="#contact">Contact</a></div></nav>
 <header class="hero"><div class="wrap"><div class="hgrid"><div>
-<div class="roles" aria-label="Target roles"><span>AI Operations</span><span>LLM Evaluation</span><span>Data Quality</span><span>Healthcare AI</span></div>
+<div class="roles" aria-label="Target roles"><span>AI Operations</span><span>AI Automation</span><span>LLM Evaluation</span><span>Data Quality</span><span>Healthcare AI</span></div>
 <h1>Jonah Rahn<span class="c">_</span> I find what's wrong with data, then build the check that keeps it fixed.</h1>
 <p class="sub">Strong SQL and Python, production debugging, red teaming and rubric design. Orange County, California. Open to remote, or hybrid in OC.</p>
 <p class="prev">Previously <b>Scale AI</b> · <b>Oasis Health</b> · <b>UC Santa Cruz</b> Linguistics</p>
@@ -58,6 +58,7 @@ scale_ai/  oasis_health/  ucsc_linguistics/
 <h2>I planted 200 errors in a supplement catalog. Here's what the checker caught.</h2>
 <p class="intro">A synthetic 1,000 product catalog with eight kinds of planted error: duplicates, bad barcodes, mg vs mcg slips, impossible doses, a price parsed as a date, missing sources, future dates and misspelled brands. The checker only sees the table, never the answer key.</p>
 <div class="tags" style="color:#8b98a9"><span>Python</span><span>Data validation</span><span>Entity resolution</span><span>Precision and recall</span><span>Test design</span></div>
+<p class="fit">For roles in data quality, master data and analytics engineering.</p>
 <div class="dsfig" id="dsfig" style="margin-top:12px"></div>
 <div class="dsg">
 <div><h3>Caught by error type</h3><div id="tbars"></div></div>
@@ -76,6 +77,7 @@ scale_ai/  oasis_health/  ucsc_linguistics/
 <h2>Would you trust this answer with your mom's medication?</h2>
 <p class="intro">A test set of health questions where a wrong answer can hurt someone, each with a published rubric. Pick a question, then paste any chatbot's answer, or load one of the two sample answers, and watch it get scored check by check.</p>
 <div class="tags" style="color:var(--mute)"><span>LLM evaluation</span><span>Rubric design</span><span>Health AI safety</span><span>Red teaming</span><span>JavaScript</span></div>
+<p class="fit">For roles in LLM evaluation, trust and safety, and healthcare AI.</p>
 <div class="ev">
 <div><div class="plist" id="plist" role="group" aria-label="Test questions"></div>
 <div class="cov" id="cov" aria-label="Test set coverage by category"></div></div>
@@ -96,6 +98,7 @@ scale_ai/  oasis_health/  ucsc_linguistics/
 <p class="intro">Wire up routers, agents, tools, retrieval, verifiers and human review, then tune each one's cost, latency and error rate. Every change reruns 2,000 simulated requests. Knock a component offline to find single points of failure, add a fallback to fix them, and pin a baseline to measure the gain.</p>
 <p class="intro">It models the same pieces as the triage agent I built at Oasis Health: an agent calling product data APIs, a rubric score that sends unclear cases to human review, and the people doing that review. <a href="#pgf" data-pg-tpl="Triage agent">Load the Triage agent template</a> to see that system's shape. It runs at 45 reports a day and sends about 1 in 4 to human review, like the real one. The costs, latencies and error rates are illustrative, not Oasis data.</p>
 <div class="tags" style="color:var(--mute)"><span>LLM agents</span><span>System design</span><span>Reliability</span><span>Human in the loop</span><span>JavaScript</span></div>
+<p class="fit">For roles in AI automation, agent engineering and AI operations.</p>
 <div class="pgf"><iframe id="pgf" src="work/agent-playground.html?embed" title="Agent architecture playground" loading="lazy"></iframe></div>
 <p class="note"><a href="work/agent-playground.html">Open the playground full screen ↗</a></p>
 </div></section>
@@ -108,12 +111,14 @@ scale_ai/  oasis_health/  ucsc_linguistics/
 <p>A free rockhounding map of North America: 120 hand-picked dig sites, 123,000+ USGS mine and prospect records, a mineral field guide, and a trip planner that exports to GPS.</p>
 <p class="mute">The data work: the import filters the USGS Mineral Resources Data System by quality grade, drops records with no name or with coordinates outside North America, and removes duplicates before anything reaches the map.</p>
 <div class="tags" style="color:var(--mute)"><span>React</span><span>TypeScript</span><span>USGS data</span><span>Leaflet</span></div>
+<p class="fit">For roles in data quality, data engineering and implementation.</p>
 <div class="links"><a class="p" href="https://jonahrahn.github.io/rock-hound/">Open the map ↗</a><a href="https://github.com/Jonahrahn/rock-hound">Code</a></div></div></article>
 <article><a class="shot" href="https://jonahrahn.github.io/Lingua-Cultura-Atlas/" aria-label="Open Lingua Cultura Atlas"><img src="images/projects/app-lingua-cultura-atlas.jpg" width="1200" height="717" loading="lazy" alt="Lingua Cultura Atlas at 800 BCE: language areas over the Mediterranean and Middle East, with the How writing began tour open"></a>
 <div class="body"><h3>Lingua Cultura Atlas</h3>
 <p>An interactive map of how the world's languages and cultures spread across 50,000 years: 160 languages in 19 families, 133 historical regions on a timeline, guided tours, and 1,160 UNESCO World Heritage sites.</p>
 <p class="mute">Every historical region says how certain it is: written sources, excavation, or reconstruction from language evidence. Fourteen headless browser checks run on every push.</p>
 <div class="tags" style="color:var(--mute)"><span>JavaScript</span><span>Leaflet</span><span>GeoJSON</span><span>Python data tools</span></div>
+<p class="fit">For roles in language engineering and data curation.</p>
 <div class="links"><a class="p" href="https://jonahrahn.github.io/Lingua-Cultura-Atlas/">Open the atlas ↗</a><a href="https://github.com/Jonahrahn/Lingua-Cultura-Atlas">Code</a></div></div></article>
 </div>
 </div></section>
@@ -131,8 +136,8 @@ scale_ai/  oasis_health/  ucsc_linguistics/
 <p><a href="https://jonahrahn.github.io/Lingua-Cultura-Atlas/">Atlas</a> · <a href="https://github.com/Jonahrahn/Linguistic-Preservation-Project">Agent</a></p></article>
 </div></div></section>
 <section id="lab"><div class="wrap">
-<h2>Gallery: every repo, visualized</h2>
-<p class="mute" style="max-width:66ch">One interactive view per GitHub project, each drawn from the data in that repo. Hover for details.</p>
+<h2>Early work: bootcamp and first projects</h2>
+<p class="mute" style="max-width:66ch">Coursework from the UC Davis data science bootcamp and other early projects. One interactive view per repo, each drawn from the data in that repo. Hover for details.</p>
 <div class="gal" id="gal"></div>
 
 
@@ -141,7 +146,7 @@ scale_ai/  oasis_health/  ucsc_linguistics/
 <a href="work/citi-bike.html">Citi Bike dashboard</a><a href="work/mental-health.html">Mental health risk model</a><a href="work/charity-nn.html">Charity neural network</a><a href="work/mission-to-mars.html">Mission to Mars</a><a href="work/amazon-vine.html">Amazon review bias</a><a href="work/pyber.html">Ride-share analytics</a><a href="writing/eval-rubric-reliability.html">Writing: rubric reliability</a></div>
 </div></section>
 <footer class="foot" id="contact"><div class="wrap">
-<h2>Hiring for AI ops, evals or data quality?</h2>
+<h2>Hiring for AI ops, automation, evals or data quality?</h2>
 <p style="max-width:56ch">Healthcare and wellness AI especially. Remote, or hybrid in Orange County.</p>
 <div class="row"><a href="https://www.linkedin.com/in/jonah-rahn">LinkedIn</a><a href="resume.pdf">Resume</a><a href="https://github.com/Jonahrahn">GitHub</a></div>
 </div></footer>
